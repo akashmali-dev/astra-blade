@@ -4,6 +4,16 @@ An original Indian myth-inspired **3D Android action game** built with **Godot 4
 
 > Hero **Veer** travels village → forest → temple → Fort Town → Mountain → Cave → Dark Palace, to face **Asura King Vritra** and recover the stolen sacred Astra relic.
 
+## 📱 Download & Play
+
+**[⬇️ Download Astra Blade v2.0 APK](https://github.com/akashmali-dev/astra-blade/releases/tag/v2.0)** — playable Android build (26.5 MB), village to final boss, Easy/Normal/Hard.
+
+## 📸 Screenshots
+
+| Village | Fort Town | Final Boss — Vritra |
+|---|---|---|
+| ![Village](Village.png) | ![Fort Town](Fort.png) | ![Vritra final boss](Vritra.png) |
+
 ## 🎮 Current Build (Phase 4 — complete game)
 
 - **Continuous world:** village → forest → temple → Fort Town → Mountain Path → Mountain Cave (lava bridge) → Dark Palace → Vritra's throne
