@@ -59,7 +59,7 @@ Android export preset is included (`export_presets.cfg`); you need your own Andr
 
 ## ⚠️ Honest Status
 
-Complete game loop, but **placeholder shapes/animation and no audio yet** — art pass is next. Screenshots/APK binaries are not in this repo (source only). Every phase ends with an APK phone-test gate before moving on.
+Complete game loop, but **placeholder shapes/animation and no audio yet** — art pass is next. Every phase ends with an APK phone-test gate before moving on.
 
 ## 👤 Author
 
