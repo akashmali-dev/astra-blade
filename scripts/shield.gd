@@ -7,7 +7,7 @@ func setup() -> void:
 	title = "SHIELD SOLDIER"
 	attack = T.SHIELD_ATK
 	chase_speed = 2.2
-	cd = 2.6
+	cd = 3.12
 	xp = 35
 	coins = 15
 	max_hp = T.SHIELD_HP

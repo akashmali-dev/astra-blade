@@ -37,7 +37,7 @@ func setup() -> void:
 	add_child(ring)
 
 func engage(h, d: float, dt: float) -> void:
-	cd = 2.2 if phase == 1 else 1.4
+	cd = 2.64 if phase == 1 else 1.68
 	if summon_due:
 		summon_due = false
 		begin(T.SUMMON)

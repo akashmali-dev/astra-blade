@@ -18,6 +18,7 @@ var fx: Array = []
 var waves: Array = []
 var pillars: Array = []
 var sun: DirectionalLight3D
+var world_env: Environment
 var arena_node
 # Adaptive quality: tiers of 3D render scale; start 0.8
 const Q_SCALES := [0.55, 0.65, 0.8, 0.9, 1.0]
@@ -48,6 +49,7 @@ func _ready() -> void:
 	bar.mesh = q
 	bar.material_override = m
 	bar.position.y = 2.4
+	bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	enemy.add_child(bar)
 	cam = Camera3D.new()
 	add_child(cam)
@@ -85,6 +87,7 @@ func build_arena() -> void:
 	env.fog_density = 0.010
 	var we := WorldEnvironment.new()
 	we.environment = env
+	world_env = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-38, -32, 0)
@@ -124,6 +127,27 @@ func respawn() -> void:
 func foe_of(f):
 	return enemy if f == hero else hero
 
+func energy_gain() -> float:
+	return T.ENERGY_PER_HIT
+
+func hurt_invuln_time() -> float:
+	return T.HURT_INVULN
+
+func lock_range() -> float:
+	return T.LOCK_RANGE
+
+func potion_cap() -> int:
+	return T.POTIONS
+
+func potion_heal() -> float:
+	return T.POTION_HEAL
+
+func easy_assist() -> bool:
+	return false
+
+func enemy_speed_mult() -> float:
+	return 1.0
+
 func collide(f) -> void:
 	var p: Vector3 = f.flat(f.position)
 	p = p.limit_length(T.ARENA_RADIUS - 0.5)
@@ -146,7 +170,7 @@ func resolve(a, foe, atk: Dictionary, src = null) -> String:
 			hero.hits += 1
 			hero.hits_t = T.COMBO_WINDOW
 			if not atk.has("wave"):
-				hero.energy = minf(T.ENERGY_MAX, hero.energy + T.ENERGY_PER_HIT)
+				hero.energy = minf(T.ENERGY_MAX, hero.energy + energy_gain())
 	elif r == "block":
 		spark(at, Color.ORANGE)
 	elif r == "parry":
@@ -178,17 +202,19 @@ func spark(at: Vector3, c: Color) -> void:
 	s.rings = 3
 	var i := MeshInstance3D.new()
 	i.mesh = s
-	i.material_override = hero.mat(c, 6.0)
+	i.material_override = hero.cached_mat(c, 6.0)
 	i.position = at
+	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(i)
 	fx.append([i, 0.12, 0.0])
 
 func spawn_wave(a) -> void:
 	var w := MeshInstance3D.new()
 	w.mesh = a.box(2.0, 0.25, 0.3)
-	w.material_override = a.mat(Color(0.2, 0.95, 1.0), 4.0)
+	w.material_override = a.cached_mat(Color(0.2, 0.95, 1.0), 4.0)
 	w.position = a.position + Vector3(0, 1.0, 0)
 	w.rotation.y = a.rotation.y
+	w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(w)
 	waves.append([w, 1.2])
 

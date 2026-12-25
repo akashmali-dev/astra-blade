@@ -31,3 +31,17 @@ A second, visually richer continuous-world build was also tested (33/33 + 46/46 
 - Every phase ends with an APK on a real phone — FPS numbers, not opinions.
 - Automated tests catch what eyes miss; 79 tests guard every new build.
 - Placeholder art is fine early; performance and game feel are not negotiable.
+
+## 6. Phase 3 — fort, mountain, story
+Fort Town + Mountain Path north of the temple, two captains (Fort Captain, Captain Kaal with dash/counter), blacksmith shop with 5 sword tiers, elder/blacksmith dialogue, bow unlock, 6-quest chain. **111/111 tests first try.**
+
+## 7. Balance — listening to the phone test
+The game was too hard: repeated losses before Captain Kaal, even after a first tuning pass. Second pass made Easy genuinely casual (enemy damage/HP/speed down, hero HP/potions up, stronger lock-on), with Easy/Normal/Hard toggle and Easy as default. **137/137 tests.** Phone verdict: "It's good ok now."
+
+## 8. Phase 4 — cave, palace, final boss
+Mountain Cave with lava bridge, Dark Palace with elite guards and boss door, **Asura King Vritra** 3-phase final boss (combo/dash, summons + Astra waves, enrage slam + guard break), death cinematic, Astra relic recovery, ending screen, New Game+ (+30% scaling). Geometry batching cut Fort draw calls **211 → 71**; all zones under 130. Two parse fixes during QC, then **177/177 tests passing.** Phone verdict: OK.
+
+## 9. What is next
+- Art pass: real character models, animation, environment dressing, audio
+- Polish: stable 60 FPS, menu/tutorial
+- Google Play release (closed test, then public)

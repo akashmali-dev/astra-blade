@@ -132,8 +132,8 @@ static func _build_courtyard_base(st: SurfaceTool) -> void:
 		_add_box(st, Vector3(0.0, y_top - 0.12, 12.8 + float(step_i) * 0.7), Vector3(4.8 + step_i * 0.6, 0.24, 0.85), COL_SANDSTONE_LIGHT)
 
 	# Outer gentle valley floor extending toward the mountains
-	_add_ring_band(st, 20.8, 72.0, -0.45, -0.42, 32, COL_GROUND)
-	_add_ring_band(st, 70.0, 145.0, -0.45, 2.2, 32, COL_GROUND_FAR)
+	_add_ring_band(st, 20.8, 120.0, -0.45, -0.42, 32, COL_GROUND)
+	_add_ring_band(st, 118.0, 236.0, -0.45, 2.2, 32, COL_GROUND_FAR)
 
 
 # ------------------------------------------------------------------------------
@@ -272,7 +272,6 @@ static func _build_gopuram_and_walls(
 	_add_box(matte_st, Vector3(gx + 7.1, y + wall_h * 0.5, gz), Vector3(8.4, wall_h, 8.8), COL_SANDSTONE_RED)
 	_add_box(matte_st, Vector3(gx, y + 6.0, gz), Vector3(6.2, 1.6, 8.8), COL_SANDSTONE_RED)
 	# Dark interior recess behind gateway opening
-	_add_box(matte_st, Vector3(gx, y + 2.6, gz - 1.2), Vector3(5.6, 5.2, 3.8), COL_PORTAL_DARK)
 
 	# Portal jamb pilasters & teal lintel
 	_add_box(matte_st, Vector3(gx - 2.95, y + 2.8, gz + 4.35), Vector3(0.85, 5.6, 0.95), COL_SANDSTONE_LIGHT)
@@ -529,9 +528,9 @@ static func _add_cone_tree(st: SurfaceTool, base: Vector3, s: float) -> void:
 
 static func _build_distant_mountains(st: SurfaceTool) -> void:
 	var segs := 36
-	var r_inner := 66.0
-	var r_ridge := 92.0
-	var r_outer := 124.0
+	var r_inner := 228.0
+	var r_ridge := 258.0
+	var r_outer := 295.0
 	for i in range(segs):
 		var a0 := TAU * float(i) / float(segs)
 		var a1 := TAU * float(i + 1) / float(segs)

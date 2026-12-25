@@ -19,6 +19,7 @@ var xp := 20
 var coins := 8
 var bar: MeshInstance3D
 var bar_y := 2.4
+var base_max_hp := 0.0
 
 func setup() -> void:
 	max_hp = T.ENEMY_HP
@@ -31,11 +32,18 @@ func threaten() -> void:
 
 func walk(goal: Vector3, speed: float, dt: float) -> void:
 	face(goal)
-	position += flat(goal - position).normalized() * speed * dt
+	position += flat(goal - position).normalized() * speed * world.enemy_speed_mult() * dt
 
 func begin(a: Dictionary) -> void:
-	cooldown = cd
-	atk = a
+	cooldown = cd * world.enemy_cooldown_mult()
+	atk = a.duplicate()
+	atk.w += world.enemy_windup_bonus()
+	var speed_mult: float = world.enemy_speed_mult()
+	if speed_mult != 1.0:
+		atk.a /= speed_mult  # slower attack motion on Easy
+		atk.r /= speed_mult
+	if world.easy_assist() and kind in ["guardian", "captain", "vritra"] and atk.get("kind", "") in ["slam", "dash"]:
+		atk.r += T.EASY_BOSS_RECOVERY
 	hit_done = false
 	go("attack")
 

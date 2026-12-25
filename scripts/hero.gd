@@ -14,7 +14,7 @@ func wish() -> Vector3:
 
 func lock_on() -> void:
 	var foe = world.enemy
-	if foe.state != "dead" and position.distance_to(foe.position) <= T.LOCK_RANGE:
+	if foe.state != "dead" and position.distance_to(foe.position) <= world.lock_range():
 		face(foe.position)
 
 func swing(a: Dictionary) -> void:
@@ -29,10 +29,13 @@ func press(a: String) -> void:
 	if state == "dead":
 		return
 	match a:
+		"aim":
+			if state == "idle" and world.bow and world.ammo > 0:
+				go("aim")
 		"potion":
 			if state == "idle" and potions > 0 and hp < max_hp:
 				potions -= 1
-				hp = minf(max_hp, hp + T.POTION_HEAL)
+				hp = minf(max_hp, hp + world.potion_heal())
 		"attack":
 			if state == "attack":
 				queued = true
@@ -46,13 +49,13 @@ func press(a: String) -> void:
 			if state == "idle":
 				go("block")
 		"dodge":
-			if state in ["idle", "block", "charge"] and position.y == 0.0:
+			if state in ["idle", "block", "charge", "aim"] and grounded():
 				var w := wish()
 				roll = w.normalized() if w.length() > 0.1 else forward()
 				face(position + roll)
 				go("dodge")
 		"jump":
-			if state == "idle" and position.y == 0.0:
+			if state == "idle" and grounded():
 				vy = T.JUMP
 		"skill":
 			if state == "idle" and energy >= T.ENERGY_MAX:
@@ -60,7 +63,11 @@ func press(a: String) -> void:
 				swing(T.SKILL)
 
 func release(a: String) -> void:
-	if a == "block" and state == "block":
+	if a == "aim" and state == "aim":
+		if t >= T.DRAW_TIME:
+			world.shoot()
+		go("idle")
+	elif a == "block" and state == "block":
 		go("idle")
 	elif a == "heavy" and state == "charge":
 		if t >= T.HEAVY_HOLD:
@@ -98,6 +105,8 @@ func think(dt: float) -> void:
 			var speed: float = T.SPRINT if sprint or move.length() > 0.97 else T.RUN
 			position += w * speed * dt
 			face(position + w)
+	elif state == "aim":
+		world.aim_face()
 	elif state == "dodge":
 		position += roll * T.DODGE_SPEED * dt
 		if t >= T.DODGE_TIME:

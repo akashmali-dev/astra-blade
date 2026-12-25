@@ -1,17 +1,18 @@
 # Astra Blade ⚔️
 
-An original Indian myth-inspired **3D Android action game** built with **Godot 4.8** — currently a playable Phase 2 prototype, developed and phone-tested on a Moto G35 5G.
+An original Indian myth-inspired **3D Android action game** built with **Godot 4.8** — a complete playable game (Phase 4), developed and phone-tested on a Moto G35 5G.
 
-> Hero **Veer** travels from his village, through the forest, to the temple — fighting bandits, shield soldiers, archers and wolves, and facing the **Stone Guardian** who guards the north gate.
+> Hero **Veer** travels village → forest → temple → Fort Town → Mountain → Cave → Dark Palace, to face **Asura King Vritra** and recover the stolen sacred Astra relic.
 
-## 🎮 Current Build (Phase 2)
+## 🎮 Current Build (Phase 4 — complete game)
 
-- **Connected world:** village → forest → temple route in one continuous map
-- **Combat:** 3-hit sword combo, parry, hit-stop, dodge with i-frames, Astra skill, lock-on
-- **Enemies:** bandit, shield soldier, archer, wolf — plus the **Stone Guardian mini-boss** whose defeat opens the north gate
-- **Systems:** coins, potions, XP, quests, save system, shrine respawn, boss health bar, live minimap, touch controls + HUD
-- **Quality gates:** **79/79 automated gameplay tests passing** in Godot 4.8
-- **Performance:** optimized from **29 FPS → 45–60 FPS** on a Moto G35 5G (adaptive render scaling, light/shadow/dust/HUD optimizations)
+- **Continuous world:** village → forest → temple → Fort Town → Mountain Path → Mountain Cave (lava bridge) → Dark Palace → Vritra's throne
+- **Combat:** 3-hit combo, heavy, parry, hit-stop, dodge i-frames, Astra skill, bow, lock-on
+- **Enemies & bosses:** bandit, shield soldier, archer, wolf, cave brute, palace guards — Stone Guardian, Fort Captain, Captain Kaal, 3-phase final boss **Asura King Vritra**
+- **Systems:** 9-quest story, dialogue, blacksmith shop + 5 sword tiers, coins/potions/XP, save, shrine respawn, boss bars, minimap, touch HUD
+- **Ending + New Game+**, difficulty Easy (default) / Normal / Hard
+- **Quality gates:** **177/177 automated tests passing** in Godot 4.8
+- **Performance:** 45–60 FPS on Moto G35 5G; batching cut Fort draw calls **211 → 71**, all zones <130
 
 ## 🧭 The Journey
 
@@ -22,8 +23,10 @@ An original Indian myth-inspired **3D Android action game** built with **Godot 4
 | **Phase 1** | Combat prototype (hero vs bandit) merged with a temple-courtyard arena, HUD, boss bar and minimap | 33/33 + 57/57 tests, first Android APK |
 | **Phase 1 phone test** | APK tested on Moto G35: buttons felt good, but 29 FPS | Optimized build: up to 52 FPS |
 | **Phase 2** | Continuous village → forest → temple world, 4 enemy types, Stone Guardian boss, quests/coins/potions/save | **79/79 tests, 45–60 FPS on phone** ✅ |
-| **Phase 3 (next)** | Fort Town + Mountain Path, elite captain, blacksmith shop + sword upgrades, elder/blacksmith dialogue, bow unlock, quest chain | In progress |
-| **Phase 4** | Art pass: real character models, animation, environment dressing | Planned |
+| **Phase 3** | Fort Town + Mountain Path, two captains, blacksmith shop, dialogue/story, bow, 6 quests | 111/111 tests |
+| **Balance** | Too hard on phone → two tuning passes, Easy/Normal/Hard, Easy default | 137/137 tests, fun confirmed |
+| **Phase 4** | Cave + lava bridge, Dark Palace, Vritra final boss, ending, NG+, batching | **177/177 tests, complete game** ✅ |
+| **Next** | Art pass: real character models, animation, audio | Planned |
 | **Phase 5** | Polish + stable 60 FPS on Moto G35 | Planned |
 | **Phase 6** | Google Play release | Planned |
 
@@ -46,7 +49,7 @@ Android export preset is included (`export_presets.cfg`); you need your own Andr
 
 ## ⚠️ Honest Status
 
-This is a **prototype**: placeholder shapes/animation, no audio yet, coins not yet spendable (shop comes in Phase 3), no elder dialogue yet. Every phase ends with an APK phone-test gate before moving on.
+Complete game loop, but **placeholder shapes/animation and no audio yet** — art pass is next. Screenshots/APK binaries are not in this repo (source only). Every phase ends with an APK phone-test gate before moving on.
 
 ## 👤 Author
 

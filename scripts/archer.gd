@@ -4,7 +4,7 @@ func setup() -> void:
 	title = "ARCHER"
 	attack = T.BOW_ATK
 	aggro = 14.0
-	cd = 2.4
+	cd = 2.88
 	lunge = 0.0
 	xp = 30
 	coins = 12
@@ -26,7 +26,7 @@ func engage(h, d: float, dt: float) -> void:
 	if cooldown <= 0.0:
 		begin(attack)
 	elif d < T.ARCHER_MIN:
-		position -= flat(h.position - position).normalized() * chase_speed * dt
+		position -= flat(h.position - position).normalized() * chase_speed * world.enemy_speed_mult() * dt
 
 func strike() -> void:
 	hit_done = true
