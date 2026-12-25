@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1d4a"/>
+      <stop offset="55%" stop-color="#b85a4a"/>
+      <stop offset="100%" stop-color="#f5a642"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="22" fill="url(#sky)"/>
+  <circle cx="64" cy="78" r="28" fill="#ffd166" opacity="0.9"/>
+  <polygon points="64,22 72,34 56,34" fill="#f6c453"/>
+  <rect x="52" y="34" width="24" height="12" fill="#d9824b"/>
+  <rect x="46" y="46" width="36" height="14" fill="#c96f3f"/>
+  <rect x="40" y="60" width="48" height="16" fill="#b35b32"/>
+  <rect x="34" y="76" width="60" height="24" fill="#9a4b29"/>
+  <rect x="54" y="84" width="20" height="16" fill="#1b4965"/>
+  <rect x="40" y="64" width="48" height="4" fill="#1d8a8a"/>
+  <rect x="46" y="50" width="36" height="3" fill="#1d8a8a"/>
+  <ellipse cx="64" cy="108" rx="44" ry="8" fill="#e67e22" opacity="0.85"/>
+  <ellipse cx="64" cy="108" rx="26" ry="4" fill="#1d8a8a" opacity="0.9"/>
+</svg>
