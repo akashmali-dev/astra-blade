@@ -36,7 +36,10 @@ An original Indian myth-inspired **3D Android action game** built with **Godot 4
 | **Phase 3** | Fort Town + Mountain Path, two captains, blacksmith shop, dialogue/story, bow, 6 quests | 111/111 tests |
 | **Balance** | Too hard on phone → two tuning passes, Easy/Normal/Hard, Easy default | 137/137 tests, fun confirmed |
 | **Phase 4** | Cave + lava bridge, Dark Palace, Vritra final boss, ending, NG+, batching | **177/177 tests, complete game** ✅ |
-| **Next** | Art pass: real character models, animation, audio | Planned |
+| **Art tests** | Code-model, KayKit CC0 and realistic Rocketbox hero tests judged from images/APK; chibi/flat looks rejected, Free Fire/PUBG-like visual target locked | Direction set |
+| **Pillowfort R1–2** | Google Pillowfort experiment "Veer: Sunset Blade": Village → Forest → Temple, quests, sunset grade, sound; export ZIP → offline Android APK | Playable, phone verdict: good, slight lag |
+| **Pillowfort R3–5** | Carved temple/houses, hit-stop/damage numbers, performance caps for mid Android, most-realistic Veer rebuild, Fort Town → Mountain → Cave Guardian quest chain | Round 5 milestone APK v3.0 built for phone testing |
+| **Next** | Phone verdict on Round 5, then Palace + final boss rounds and art/audio polish | In progress |
 | **Phase 5** | Polish + stable 60 FPS on Moto G35 | Planned |
 | **Phase 6** | Google Play release | Planned |
 
@@ -59,7 +62,7 @@ Android export preset is included (`export_presets.cfg`); you need your own Andr
 
 ## ⚠️ Honest Status
 
-Complete game loop, but **placeholder shapes/animation and no audio yet** — art pass is next. Every phase ends with an APK phone-test gate before moving on.
+Godot build: complete game loop, placeholder animation, no audio yet. Pillowfort build (Veer: Sunset Blade): Village → Cave Guardian playable with sound, still stylized low-poly — not yet Free Fire/PUBG-level realistic, and its Round 5 APK is awaiting phone verdict. Every phase ends with an APK phone-test gate before moving on.
 
 ## 👤 Author
 
